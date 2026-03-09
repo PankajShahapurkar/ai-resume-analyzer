@@ -1,6 +1,5 @@
 python
 java
-c
 c++
 c#
 javascript
@@ -11,7 +10,6 @@ kotlin
 swift
 php
 ruby
-r
 matlab
 scala
 bash
@@ -21,6 +19,7 @@ powershell
 machine learning
 deep learning
 natural language processing
+NLP
 computer vision
 data mining
 predictive modeling

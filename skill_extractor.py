@@ -1,16 +1,33 @@
-import spacy
+import re
 
-# Load NLP model
-nlp = spacy.load("en_core_web_sm")
+def clean_text(text):
+    text = text.lower()
+
+    # keep + # . for skills like c++, c#, node.js
+    text = re.sub(r"[^\w\s#+.]", " ", text)
+
+    return text
+
 
 def extract_skills(text, skills_db):
 
-    doc = nlp(text.lower())
+    text = clean_text(text)
 
-    extracted_skills = []
+    found_skills = []
+
+    words = set(text.split())
 
     for skill in skills_db:
-        if skill in text.lower():
-            extracted_skills.append(skill)
 
-    return list(set(extracted_skills))
+        skill = skill.lower()
+
+        # special skills like c++, c#, node.js
+        if "+" in skill or "#" in skill or "." in skill:
+            if skill in text:
+                found_skills.append(skill)
+
+        else:
+            if skill in words:
+                found_skills.append(skill)
+
+    return list(set(found_skills))
