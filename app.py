@@ -13,14 +13,11 @@ st.write("Analyze how well your resume matches a job description.")
 with open("skills_db.txt", "r") as f:
     skills_db = [skill.strip().lower() for skill in f.readlines() if skill.strip()]
 
-# Input section
-col1, col2 = st.columns(2)
+# Upload Resume
+uploaded_file = st.file_uploader("📄 Upload Resume (PDF)", type=["pdf"])
 
-with col1:
-    uploaded_file = st.file_uploader("Upload Resume (PDF)", type="pdf")
-
-with col2:
-    job_text = st.text_area("Paste Job Description")
+# Job description input
+job_text = st.text_area("📋 Paste Job Description")
 
 if uploaded_file and job_text:
 
@@ -43,13 +40,9 @@ if uploaded_file and job_text:
 
     # Skill matching
     matched_skills = set(resume_skills) & set(job_skills)
-
-    if len(job_skills) > 0:
-        skill_score = (len(matched_skills) / len(job_skills)) * 100
-    else:
-        skill_score = 0
-
     missing_skills = list(set(job_skills) - set(resume_skills))
+
+    skill_score = (len(matched_skills) / len(job_skills)) * 100 if job_skills else 0
 
     st.divider()
     st.header("📊 Match Results")
@@ -75,42 +68,42 @@ if uploaded_file and job_text:
 
     st.divider()
 
-    # Three column section
+    # Dashboard Layout
     col1, col2, col3 = st.columns(3)
 
     # Resume Skills
     with col1:
-        st.subheader("🧠 Resume Skills")
-        for skill in resume_skills:
-            if skill.strip():
-                st.markdown(f"- `{skill}`")
+        st.subheader("📄 Resume Skills")
+        if resume_skills:
+            for skill in resume_skills:
+                st.write(f"✔ {skill}")
+        else:
+            st.write("No skills detected.")
 
     # Job Skills
     with col2:
         st.subheader("📋 Job Skills")
-        for skill in job_skills:
-            st.markdown(f"- `{skill}`")
+        if job_skills:
+            for skill in job_skills:
+                st.write(f"• {skill}")
+        else:
+            st.write("No skills detected.")
 
-    # Chart Column
+    # Graph
     with col3:
-        st.subheader("📈 Skill Match Chart")
+        st.subheader("📊 Skill Match")
+        labels = ["Matched", "Missing"]
+        values = [len(matched_skills), len(missing_skills)]
 
-        matched_count = len(matched_skills)
-        missing_count = len(missing_skills)
-
-        labels = ["Matched Skills", "Missing Skills"]
-        values = [matched_count, missing_count]
-
-        fig, ax = plt.subplots(figsize=(4,4))
-        ax.pie(values, labels=labels, autopct='%1.1f%%')
-
+        fig, ax = plt.subplots()
+        ax.pie(values, labels=labels, autopct="%1.1f%%")
+        ax.set_title("Skill Match Distribution")
         st.pyplot(fig)
 
     st.divider()
 
     # Missing skills section
     st.subheader("❗ Missing Skills")
-
     if missing_skills:
         for skill in missing_skills:
             st.markdown(f"- 🔴 **{skill}**")
@@ -126,7 +119,6 @@ if uploaded_file and job_text:
     }
 
     st.subheader("📚 Skill Recommendations")
-
     for skill in missing_skills:
         if skill in suggestions:
             st.info(f"**{skill}** → {suggestions[skill]}")
@@ -146,7 +138,6 @@ Missing Skills: {missing_skills}
 Semantic Score: {semantic_score:.2f}%
 Skill Match Score: {skill_score:.2f}%
 """
-
     st.download_button(
         label="📥 Download Analysis Report",
         data=report,
