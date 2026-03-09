@@ -1,0 +1,173 @@
+python
+java
+c
+c++
+c#
+javascript
+typescript
+go
+rust
+kotlin
+swift
+php
+ruby
+r
+matlab
+scala
+bash
+powershell
+
+
+machine learning
+deep learning
+natural language processing
+computer vision
+data mining
+predictive modeling
+feature engineering
+model deployment
+reinforcement learning
+data preprocessing
+statistical analysis
+time series analysis
+
+
+numpy
+pandas
+scikit-learn
+matplotlib
+seaborn
+plotly
+tensorflow
+keras
+pytorch
+xgboost
+lightgbm
+opencv
+nltk
+spacy
+transformers
+
+
+sql
+mysql
+postgresql
+sqlite
+oracle
+mongodb
+cassandra
+redis
+dynamodb
+neo4j
+firebase
+
+
+excel
+power bi
+tableau
+looker
+google data studio
+sas
+spss
+
+
+html
+css
+javascript
+react
+angular
+vue
+node.js
+express.js
+django
+flask
+spring boot
+next.js
+jquery
+bootstrap
+tailwind css
+
+
+aws
+azure
+google cloud
+gcp
+cloud computing
+serverless
+lambda
+ec2
+s3
+cloud functions
+
+
+docker
+kubernetes
+jenkins
+github actions
+ci/cd
+terraform
+ansible
+containerization
+microservices
+
+
+hadoop
+spark
+pyspark
+hive
+kafka
+airflow
+databricks
+flink
+
+
+object oriented programming
+data structures
+algorithms
+system design
+software testing
+unit testing
+debugging
+api development
+rest api
+graphql
+
+linux
+windows
+macos
+unix
+ubuntu
+shell scripting
+
+
+git
+github
+gitlab
+bitbucket
+version control
+
+
+network security
+penetration testing
+ethical hacking
+cryptography
+vulnerability assessment
+security analysis
+
+
+android development
+ios development
+flutter
+react native
+xamarin
+
+
+agile
+scrum
+kanban
+jira
+confluence
+project planning
+risk management
+stakeholder management
+
